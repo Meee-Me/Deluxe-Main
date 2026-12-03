@@ -78,6 +78,8 @@ assert.equal(appForOrigin('https://deluxe-mail.vercel.app'), 'mail');
 }
 assert.equal(appForOrigin('https://deluxe-convert.vercel.app'), 'convert');
 assert.equal(appForOrigin('https://deluxe-translate-app.vercel.app'), 'translate');
+assert.equal(appForOrigin('https://deluxe-rate.vercel.app'), 'rate');
+assert.equal(appForOrigin('https://deluxe-rate.vercel.app.evil.com'), null);
 assert.equal(appForOrigin('https://deluxe-youtube-guider.vercel.app'), 'youtube');
 assert.equal(appForOrigin('https://learning-ai-lilac.vercel.app'), 'max');
 assert.equal(appForOrigin('https://deluxe-meet.vercel.app'), 'meet');
@@ -100,7 +102,7 @@ ok('website addresses and handles');
   assert.equal(adv.category, 'chatbots');
   assert.equal(adv.url, 'https://advocate-ai-india.vercel.app');
   assert.ok(apps.filter((a) => a.id !== 'advocate').every((a) => a.category !== 'chatbots'), 'no other site is a chatbot');
-  assert.ok(['drive', 'docs', 'convert', 'translate', 'youtube', 'meet', 'mail', 'transfer', 'max', 'edit', 'kickoff'].every((id) => apps.some((a) => a.id === id)), 'the existing sites are all still listed');
+  assert.ok(['drive', 'docs', 'convert', 'translate', 'youtube', 'meet', 'mail', 'transfer', 'rate', 'max', 'edit', 'kickoff'].every((id) => apps.some((a) => a.id === id)), 'the existing sites are all still listed');
   assert.equal(appForOrigin(adv.url), 'advocate', 'its link address is the address it signs in from');
   ok('Advocate AI India is listed under Deluxe chatbots and signs in only from its exact address');
 }

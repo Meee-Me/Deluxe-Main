@@ -144,6 +144,13 @@ export const APPS = {
     origins: ['https://deluxe-search-engine.vercel.app'],
     reads: [],
   },
+  rate: {
+    name: 'Deluxe Rate',
+    about: 'Check the fair price before you pay',
+    url: 'https://deluxe-rate.vercel.app',
+    origins: ['https://deluxe-rate.vercel.app'],
+    reads: [],
+  },
   transfer: {
     name: 'Deluxe Transfer',
     about: 'Send files with a code',
