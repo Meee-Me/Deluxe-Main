@@ -17,6 +17,7 @@
   --suite-display: 'Bricolage Grotesque', 'Atkinson Hyperlegible Next', system-ui, sans-serif;
 }
 html[data-deluxe-app='main'] { --gem-a: #8b6cff; --gem-b: #4a2bd6; }
+html[data-deluxe-app='workspace'] { --gem-a: #a78bfa; --gem-b: #ec4899; }
 html[data-deluxe-app='drive'] { --gem-a: #34d399; --gem-b: #0ea5e9; }
 html[data-deluxe-app='docs'] { --gem-a: #60a5fa; --gem-b: #6366f1; }
 html[data-deluxe-app='mail'] { --gem-a: #f5c86a; --gem-b: #e08a2e; }

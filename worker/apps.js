@@ -137,6 +137,14 @@ export const APPS = {
     origins: ['https://advocate-ai-india.vercel.app'],
     reads: [],
   },
+  workspace: {
+    name: 'Deluxe Workspace',
+    about: 'Deploy websites and build with AI',
+    // Change this (and the line below) if the Vercel address is different.
+    url: 'https://deluxe-workspace.vercel.app',
+    origins: ['https://deluxe-workspace.vercel.app'],
+    reads: [],
+  },
   search: {
     name: 'Deluxe Search',
     about: 'Search the web with AI',
