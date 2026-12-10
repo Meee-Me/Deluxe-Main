@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+sitemap: deluxe-main.vercel.app
