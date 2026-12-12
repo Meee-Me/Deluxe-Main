@@ -98,7 +98,7 @@ ok('website addresses and handles');
   const apps = publicApps({});
   const adv = apps.find((a) => a.id === 'advocate');
   assert.equal(adv.category, 'chatbots');
-  assert.equal(adv.url, 'https://advocate.deluxemain.com');
+  assert.equal(adv.url, 'https://advocate-ai-india.vercel.app');
   assert.ok(apps.filter((a) => a.id !== 'advocate').every((a) => a.category !== 'chatbots'), 'no other site is a chatbot');
   assert.ok(['drive', 'docs', 'convert', 'translate', 'youtube', 'meet', 'mail', 'transfer', 'max', 'edit', 'kickoff'].every((id) => apps.some((a) => a.id === id)), 'the existing sites are all still listed');
   assert.equal(appForOrigin(adv.url), 'advocate', 'its link address is the address it signs in from');

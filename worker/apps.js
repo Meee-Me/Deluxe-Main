@@ -31,6 +31,7 @@ export const APPS = {
     about: 'Keep and share your files',
     url: 'https://drive.deluxemain.com',
     origins: [
+      'https://drive.deluxemain.com',
       'https://deluxe-drive.deluxelordd.workers.dev',
       'https://deluxe-drive-xi.vercel.app',
       'https://deluxe-drive.netlify.app',
@@ -43,7 +44,7 @@ export const APPS = {
     name: 'Deluxe Docs',
     about: 'Open PDFs, Word, Excel and slides',
     url: 'https://docs.deluxemain.com',
-    origins: ['https://deluxe-docs-qtp5.vercel.app', 'https://deluxe-docs.deluxelordd.workers.dev', 'https://deluxe-docs-iota.vercel.app', 'https://deluxe-docs.netlify.app'],
+    origins: ['https://docs.deluxemain.com', 'https://deluxe-docs-qtp5.vercel.app', 'https://deluxe-docs.deluxelordd.workers.dev', 'https://deluxe-docs-iota.vercel.app', 'https://deluxe-docs.netlify.app'],
     // Docs lists and opens the files kept in Deluxe Drive.
     reads: ['drive'],
   },
@@ -52,6 +53,7 @@ export const APPS = {
     about: 'Convert files in your browser',
     url: 'https://convert.deluxemain.com',
     origins: [
+      'https://convert.deluxemain.com',
       'https://deluxe-convert.vercel.app',
       'https://deluxe-convert-cloud.deluxelordd.workers.dev',
       'https://deluxe-convert.deluxelordd.workers.dev',
@@ -67,6 +69,7 @@ export const APPS = {
     about: 'Translate text and photos',
     url: 'https://translate.deluxemain.com',
     origins: [
+      'https://translate.deluxemain.com',
       'https://deluxe-translate-app.vercel.app',
       'https://deluxe-translate-8m27.netlify.app',
       'https://*--deluxe-translate-8m27.netlify.app',
@@ -78,6 +81,7 @@ export const APPS = {
     about: 'Channel stats and estimates',
     url: 'https://youtube.deluxemain.com',
     origins: [
+      'https://youtube.deluxemain.com',
       'https://deluxe-youtube-guider.vercel.app',
       'https://youtube-guide-ai.netlify.app',
       'https://*--youtube-guide-ai.netlify.app',
@@ -88,21 +92,21 @@ export const APPS = {
     name: 'Max Tutor',
     about: 'Your AI tutor',
     url: 'https://max.deluxemain.com',
-    origins: ['https://learning-ai-lilac.vercel.app'],
+    origins: ['https://max.deluxemain.com', 'https://learning-ai-lilac.vercel.app'],
     reads: [],
   },
   meet: {
     name: 'Deluxe Meet',
     about: 'Video calls in your browser',
     url: 'https://meet.deluxemain.com',
-    origins: ['https://deluxe-meet.vercel.app'],
+    origins: ['https://meet.deluxemain.com', 'https://deluxe-meet.vercel.app'],
     reads: [],
   },
   mail: {
     name: 'Deluxe Mail',
     about: 'Your @deluxemail.com inbox',
     url: 'https://mail.deluxemain.com',
-    origins: ['https://deluxe-mail.vercel.app'],
+    origins: ['https://mail.deluxemain.com', 'https://deluxe-mail.vercel.app'],
     reads: [],
     // SHA-256 of the key Deluxe Mail's server sends (MAIN_APP_KEY on Vercel).
     // Only this fingerprint is here; the key itself is only on Vercel.
@@ -112,7 +116,7 @@ export const APPS = {
     name: 'Fast Edit',
     about: 'Edit photos and videos with AI',
     url: 'https://edit.deluxemain.com',
-    origins: ['https://fast-edit-nine.vercel.app', 'https://fastedit.vercel.app'],
+    origins: ['https://edit.deluxemain.com', 'https://fast-edit-nine.vercel.app', 'https://fastedit.vercel.app'],
     // Saves its own data only (your saved looks); never reads or adds to other websites.
     reads: [],
   },
@@ -120,7 +124,7 @@ export const APPS = {
     name: 'Nitro Kickoff',
     about: 'Rocket-car soccer against a bot',
     url: 'https://kickoff.deluxemain.com',
-    origins: ['https://rocket-league-blond.vercel.app'],
+    origins: ['https://kickoff.deluxemain.com', 'https://rocket-league-blond.vercel.app'],
     // A Deluxe Games website. Saves its own data only (match record and
     // settings); never reads or adds to other websites.
     reads: [],
@@ -131,7 +135,7 @@ export const APPS = {
     // Shown in "Deluxe chatbots" on Deluxe Main's home page.
     category: 'chatbots',
     // The link on the home page.
-    url: 'https://advocate.deluxemain.com',
+    url: 'https://advocate-ai-india.vercel.app',
     // The one address this site may sign in from. Exact match only: never a wildcard (anyone can create
     // "advocate-anything.vercel.app"), and a new address needs its own entry here or in APP_ORIGINS.
     origins: ['https://advocate-ai-india.vercel.app'],
@@ -142,21 +146,21 @@ export const APPS = {
     about: 'Deploy websites and build with AI',
     // Change this (and the line below) if the Vercel address is different.
     url: 'https://workspace.deluxemain.com',
-    origins: ['https://deluxe-workspace.vercel.app'],
+    origins: ['https://workspace.deluxemain.com', 'https://deluxe-workspace.vercel.app'],
     reads: [],
   },
   search: {
     name: 'Deluxe Search',
     about: 'Search the web with AI',
     url: 'https://search.deluxemain.com',
-    origins: ['https://deluxe-search-engine.vercel.app'],
+    origins: ['https://search.deluxemain.com', 'https://deluxe-search-engine.vercel.app'],
     reads: [],
   },
   transfer: {
     name: 'Deluxe Transfer',
     about: 'Send files with a code',
     url: 'https://transfer.deluxemain.com',
-    origins: ['https://deluxe-transfer.vercel.app'],
+    origins: ['https://transfer.deluxemain.com', 'https://deluxe-transfer.vercel.app'],
     reads: [],
     // Sends a Deluxe Mail message (with the transfer's link) to the people
     // files are shared with, and a copy to the sender's Sent; and saves
