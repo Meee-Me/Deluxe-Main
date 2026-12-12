@@ -3,7 +3,7 @@
   "buildCommand": "",
   "outputDirectory": "public",
   "rewrites": [
-    { "source": "/api/:path*", "destination": "https://deluxe-drive.deluxelordd.workers.dev/main/api/:path*" },
+    { "source": "/api/:path*", "destination": "https://drive.deluxemain.com/main/api/:path*" },
     { "source": "/connect", "destination": "/index.html" }
   ],
   "headers": [

@@ -15,6 +15,6 @@
 
   "vars": {
     // Where the Deluxe data server (Deluxe Drive's Worker) runs.
-    "DRIVE_URL": "https://deluxe-drive.deluxelordd.workers.dev"
+    "DRIVE_URL": "https://drive.deluxemain.com"
   }
 }

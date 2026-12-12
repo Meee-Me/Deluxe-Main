@@ -1,7 +1,7 @@
 // Deluxe Main on Cloudflare Workers: serves public/ and passes /api/* to the Deluxe
 // data server (the deluxe-drive Worker, at /main/api), which holds the real accounts,
 // exactly as vercel.json's rewrite did. No database lives here.
-const DEFAULT_DRIVE_URL = 'https://deluxe-drive.deluxelordd.workers.dev';
+const DEFAULT_DRIVE_URL = 'https://drive.deluxemain.com';
 
 export default {
   fetch(request, env) {
