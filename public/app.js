@@ -43,12 +43,19 @@ async function api(path, { method = 'GET', body } = {}) {
   if (session) headers.Authorization = `Bearer ${session.token}`;
   if (body !== undefined) headers['Content-Type'] = 'application/json';
   let response;
-  try {
-    response = await fetch(API + path, { method, headers, body: body === undefined ? undefined : JSON.stringify(body), cache: 'no-store' });
-  } catch (error) {
-    throw new Error('Deluxe Main could not be reached. Check your connection.');
+  let data;
+  // The hop to the server now and then answers 502/503/504 with no JSON (the request never arrived), so try again twice.
+  for (let attempt = 0; ; attempt++) {
+    try {
+      response = await fetch(API + path, { method, headers, body: body === undefined ? undefined : JSON.stringify(body), cache: 'no-store' });
+    } catch (error) {
+      throw new Error('Deluxe Main could not be reached. Check your connection.');
+    }
+    data = await response.json().catch(() => null);
+    if (data || attempt >= 2 || ![502, 503, 504].includes(response.status)) break;
+    await new Promise((resolve) => setTimeout(resolve, 400 * (attempt + 1)));
   }
-  const data = await response.json().catch(() => ({}));
+  data = data || {};
   if (response.status === 401 && session && !path.startsWith('/api/auth/login')) {
     if (data.code === 'unauthorized') saveSession(null);
   }
