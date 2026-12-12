@@ -33,7 +33,7 @@
     ['Deluxe Docs', 'https://docs.deluxemain.com', 'Open documents', 'docs'],
     ['Deluxe Mail', 'https://mail.deluxemain.com', 'Your @deluxemail.com inbox', 'mail'],
     ['Deluxe Meet', 'https://meet.deluxemain.com', 'Video calls', 'meet'],
-    ['Deluxe Workspace', 'https://workspace.deluxemain.com', 'Deploy sites, build with AI', 'workspace'],
+    ['Deluxe Workspace', 'https://workspace.deluxemain.com', 'Deploy sites, build with AI', 'workspace', 'dev'],
     ['Deluxe Search', 'https://search.deluxemain.com', 'Search the web with AI', 'search'],
     ['Deluxe Convert', 'https://convert.deluxemain.com', 'Convert files', 'convert'],
     ['Deluxe Transfer', 'https://transfer.deluxemain.com', 'Send files with a code', 'transfer'],
@@ -294,6 +294,11 @@
       });
       heading(menu, 'Deluxe websites');
       sites.filter(function (site) { return !site.category; }).forEach(function (site) {
+        item(menu, site.name, site.about, null, site.url, site.icon);
+      });
+      var dev = sites.filter(function (site) { return site.category === 'dev'; });
+      if (dev.length) heading(menu, 'Deluxe Dev Apps');
+      dev.forEach(function (site) {
         item(menu, site.name, site.about, null, site.url, site.icon);
       });
       var games = sites.filter(function (site) { return site.category === 'games'; });
