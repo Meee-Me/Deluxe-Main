@@ -87,7 +87,7 @@ for (const bad of [
 }
 /* Deluxe Messenger: signs in only from its one exact address, with no special powers */
 {
-  const OK = 'https://deluxe-messenger.vercel.app';
+  const OK = 'https://messenger.deluxemain.com';
   assert.equal(appForOrigin(OK), 'messenger');
   assert.deepEqual(APPS.messenger.origins, [OK], 'exactly one origin, no wildcard');
   for (const bad of [
@@ -404,7 +404,7 @@ ok('account settings and 60-second device codes (Main and websites); Convert rea
 
 /* Deluxe Messenger: the whole sign-in handshake from its production address */
 {
-  const SITE = 'https://deluxe-messenger.vercel.app';
+  const SITE = 'https://messenger.deluxemain.com';
   let r = await call('POST', '/api/connect/approve', { token: mainToken, body: { return: SITE + '/', app: 'messenger' } });
   assert.equal(r.status, 200);
   const returned = new URL(r.data.redirect);
