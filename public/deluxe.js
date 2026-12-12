@@ -1,6 +1,6 @@
 /* Sign in with Deluxe Main, for every Deluxe website.
  *
- *   <script src="https://deluxe-main.vercel.app/deluxe.js" data-app="translate"></script>
+ *   <script src="https://deluxemain.com/deluxe.js" data-app="translate"></script>
  *
  *   Deluxe.ready.then(function (user) { ... });   // user, or null when signed out
  *   Deluxe.signIn();                               // goes to Deluxe Main and comes back signed in
@@ -20,7 +20,7 @@
 
   var script = document.currentScript;
   // Deluxe Main lives where this file was loaded from (on Vercel).
-  var MAIN = 'https://deluxe-main.vercel.app';
+  var MAIN = 'https://deluxemain.com';
   try {
     if (script && script.src) MAIN = script.src.replace(/[?#].*$/, '').replace(/\/deluxe\.js$/, '');
   } catch (e) {}
@@ -29,19 +29,22 @@
   // Every Deluxe website, for the menu.
   var SITES = [
     ['Deluxe Main', MAIN + '/', 'Your Deluxe account', 'main'],
-    ['Deluxe Drive', 'https://deluxe-drive-xi.vercel.app', 'Your files', 'drive'],
-    ['Deluxe Docs', 'https://deluxe-docs-qtp5.vercel.app', 'Open documents', 'docs'],
-    ['Deluxe Mail', 'https://deluxe-mail.vercel.app', 'Your @deluxemail.com inbox', 'mail'],
-    ['Deluxe Meet', 'https://deluxe-meet.vercel.app', 'Video calls', 'meet'],
-    ['Deluxe Workspace', 'https://deluxe-workspace.vercel.app', 'Deploy sites, build with AI', 'workspace', 'dev'],
-    ['Deluxe Search', 'https://deluxe-search-engine.vercel.app', 'Search the web with AI', 'search'],
-    ['Deluxe Convert', 'https://deluxe-convert.vercel.app', 'Convert files', 'convert'],
-    ['Deluxe Transfer', 'https://deluxe-transfer.vercel.app', 'Send files with a code', 'transfer'],
-    ['Fast Edit', 'https://fast-edit-nine.vercel.app', 'Photos and videos', 'edit', true],
-    ['Deluxe Translate', 'https://deluxe-translate-app.vercel.app', 'Text and photos', 'translate'],
-    ['YouTube Guider AI', 'https://deluxe-youtube-guider.vercel.app', 'Channel stats', 'youtube'],
-    ['Max Tutor', 'https://learning-ai-lilac.vercel.app', 'Your AI tutor', 'max', true],
-    ['Nitro Kickoff', 'https://rocket-league-blond.vercel.app', 'Rocket-car soccer', 'kickoff', 'games']
+    ['Deluxe Drive', 'https://drive.deluxemain.com', 'Your files', 'drive'],
+    ['Deluxe Docs', 'https://docs.deluxemain.com', 'Open documents', 'docs'],
+    ['Deluxe Mail', 'https://mail.deluxemain.com', 'Your @deluxemail.com inbox', 'mail'],
+    ['Deluxe Meet', 'https://meet.deluxemain.com', 'Video calls', 'meet'],
+    ['Deluxe Workspace', 'https://workspace.deluxemain.com', 'Deploy sites, build with AI', 'workspace', 'dev'],
+    ['Deluxe Search', 'https://search.deluxemain.com', 'Search the web with AI', 'search'],
+    ['Deluxe Convert', 'https://convert.deluxemain.com', 'Convert files', 'convert'],
+    ['Deluxe Transfer', 'https://transfer.deluxemain.com', 'Send files with a code', 'transfer'],
+    ['Deluxe Messenger', 'https://messenger.deluxemain.com', 'Private chat', 'messenger'],
+    ['Deluxe Maps', 'https://maps.deluxemain.com', 'Places and directions', 'maps'],
+    ['Deluxe Rate', 'https://rate.deluxemain.com', 'Rate and review', 'rate'],
+    ['Fast Edit', 'https://edit.deluxemain.com', 'Photos and videos', 'edit', true],
+    ['Deluxe Translate', 'https://translate.deluxemain.com', 'Text and photos', 'translate'],
+    ['YouTube Guider AI', 'https://youtube.deluxemain.com', 'Channel stats', 'youtube'],
+    ['Max Tutor', 'https://max.deluxemain.com', 'Your AI tutor', 'max', true],
+    ['Nitro Kickoff', 'https://kickoff.deluxemain.com', 'Rocket-car soccer', 'kickoff', 'games']
   ];
   var APP = (script && script.getAttribute('data-app')) || '';
   // data-session-key: a site that keeps its own Deluxe key (Deluxe Drive) can
