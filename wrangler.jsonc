@@ -1,11 +1,9 @@
 {
-  // Deluxe Main: the Deluxe account sign-in, and the one server every Deluxe
-  // website keeps its accounts and data on. File contents stay in Deluxe Drive.
+  // Deluxe Main's website: the pages in public/. /api/* is passed on to the Deluxe
+  // data server (the deluxe-drive Worker), which keeps the accounts. No database here.
   "name": "deluxe-main",
   "main": "worker/index.js",
   "compatibility_date": "2025-09-01",
-  // Lets this Worker call Deluxe Drive's workers.dev address on the same account.
-  "compatibility_flags": ["global_fetch_strictly_public"],
 
   // Needs deluxemain.com to be a zone on this Cloudflare account.
   "routes": [{ "pattern": "deluxemain.com", "custom_domain": true }],
@@ -17,21 +15,8 @@
     "run_worker_first": ["/api/*"]
   },
 
-  // Accounts, sign-ins and every website's saved data (SQLite).
-  "durable_objects": { "bindings": [{ "name": "MAIN", "class_name": "Main" }] },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Main"] }],
-
   "vars": {
-    // Where Deluxe Drive (the file contents) runs.
-    "DRIVE_URL": "https://deluxe-drive.deluxelordd.workers.dev",
-    // Extra website addresses allowed to sign in, as JSON. Deluxe Mail's goes here:
-    // {"mail": ["https://your-mail-site.netlify.app"]}
-    "APP_ORIGINS": "{\"drive\":[\"https://drive.deluxemain.com\"],\"docs\":[\"https://docs.deluxemain.com\"],\"mail\":[\"https://mail.deluxemain.com\"],\"meet\":[\"https://meet.deluxemain.com\"],\"workspace\":[\"https://workspace.deluxemain.com\"],\"search\":[\"https://search.deluxemain.com\"],\"convert\":[\"https://convert.deluxemain.com\"],\"transfer\":[\"https://transfer.deluxemain.com\"],\"edit\":[\"https://edit.deluxemain.com\"],\"translate\":[\"https://translate.deluxemain.com\"],\"youtube\":[\"https://youtube.deluxemain.com\"],\"max\":[\"https://max.deluxemain.com\"],\"kickoff\":[\"https://kickoff.deluxemain.com\"],\"advocate\":[\"https://advocate.deluxemain.com\"]}"
+    // Where the Deluxe data server (Deluxe Drive's Worker) runs.
+    "DRIVE_URL": "https://deluxe-drive.deluxelordd.workers.dev"
   }
-
-  // Optional, once both Workers are deployed on the same Cloudflare account:
-  // "services": [{ "binding": "DRIVE", "service": "deluxe-drive" }]
-  //
-  // Secrets (set with `npx wrangler secret put NAME`, never in this file):
-  //   APP_KEY_MAIL   the key Deluxe Mail's server uses to save mail here
 }
