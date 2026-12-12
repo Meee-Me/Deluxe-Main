@@ -33,7 +33,7 @@
     ['Deluxe Docs', 'https://deluxe-docs-qtp5.vercel.app', 'Open documents', 'docs'],
     ['Deluxe Mail', 'https://deluxe-mail.vercel.app', 'Your @deluxemail.com inbox', 'mail'],
     ['Deluxe Meet', 'https://deluxe-meet.vercel.app', 'Video calls', 'meet'],
-    ['Deluxe Workspace', 'https://deluxe-workspace.vercel.app', 'Deploy sites, build with AI', 'workspace'],
+    ['Deluxe Workspace', 'https://deluxe-workspace.vercel.app', 'Deploy sites, build with AI', 'workspace', 'dev'],
     ['Deluxe Search', 'https://deluxe-search-engine.vercel.app', 'Search the web with AI', 'search'],
     ['Deluxe Convert', 'https://deluxe-convert.vercel.app', 'Convert files', 'convert'],
     ['Deluxe Transfer', 'https://deluxe-transfer.vercel.app', 'Send files with a code', 'transfer'],
@@ -291,6 +291,11 @@
       });
       heading(menu, 'Deluxe websites');
       sites.filter(function (site) { return !site.category; }).forEach(function (site) {
+        item(menu, site.name, site.about, null, site.url, site.icon);
+      });
+      var dev = sites.filter(function (site) { return site.category === 'dev'; });
+      if (dev.length) heading(menu, 'Deluxe Dev Apps');
+      dev.forEach(function (site) {
         item(menu, site.name, site.about, null, site.url, site.icon);
       });
       var games = sites.filter(function (site) { return site.category === 'games'; });

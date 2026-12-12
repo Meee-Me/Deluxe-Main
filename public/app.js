@@ -326,6 +326,10 @@ const isChatbot = (app) => app.category === 'chatbots' || CHATBOTS.has(app.id);
 const GAMES = new Set(['kickoff']);
 const isGame = (app) => app.category === 'games' || GAMES.has(app.id);
 
+// Deluxe Dev Apps: tools for building and hosting sites (the server can also mark one with category: 'dev').
+const DEV = new Set(['workspace']);
+const isDev = (app) => app.category === 'dev' || DEV.has(app.id);
+
 // Draws a list of Deluxe website links into a grid.
 function drawApps(apps, list) {
   apps.innerHTML = '';
@@ -381,13 +385,16 @@ async function drawHome() {
   // Most Deluxe websites are listed together. The ones made only for Deluxe get their own place.
   const chatbots = account.apps.filter(isChatbot);
   const rest = account.apps.filter((app) => !isChatbot(app));
-  const exclusive = rest.filter(isExclusive);
-  const games = rest.filter((app) => isGame(app) && !isExclusive(app));
+  const dev = rest.filter(isDev);
+  const exclusive = rest.filter((app) => isExclusive(app) && !isDev(app));
+  const games = rest.filter((app) => isGame(app) && !isExclusive(app) && !isDev(app));
   drawApps($('#apps-chatbots'), chatbots);
-  drawApps($('#apps'), rest.filter((app) => !isExclusive(app) && !isGame(app)));
+  drawApps($('#apps'), rest.filter((app) => !isExclusive(app) && !isGame(app) && !isDev(app)));
+  drawApps($('#apps-dev'), dev);
   drawApps($('#apps-exclusive'), exclusive);
   drawApps($('#apps-games'), games);
   for (const id of ['chatbots-title', 'chatbots-note', 'apps-chatbots']) $('#' + id).hidden = !chatbots.length; // no chatbots: no empty heading
+  for (const id of ['dev-title', 'dev-note', 'apps-dev']) $('#' + id).hidden = !dev.length;
   for (const id of ['exclusive-title', 'exclusive-note', 'apps-exclusive']) $('#' + id).hidden = !exclusive.length;
   for (const id of ['games-title', 'games-note', 'apps-games']) $('#' + id).hidden = !games.length;
 
