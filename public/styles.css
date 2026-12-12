@@ -1,13 +1,13 @@
-/* Deluxe Main — soft glass on a slow aurora, dark first, light when asked. */
+/* Deluxe Main — a cabinet of gems: solid surfaces, each app's gem colour does the talking. */
 
 :root {
-  --bg: #0d0b1a;
-  --bg-2: #141127;
-  --surface: rgba(255, 255, 255, 0.06);
-  --surface-strong: rgba(255, 255, 255, 0.1);
-  --border: rgba(255, 255, 255, 0.12);
-  --text: #f4f2ff;
-  --muted: #a9a3c8;
+  --bg: #14122a;
+  --bg-2: #1c1a38;
+  --surface: #1c1a38;
+  --surface-strong: #27244a;
+  --border: #37336a;
+  --text: #f3f1ff;
+  --muted: #aaa6cf;
   --accent: #8b6cff;
   --accent-2: #4fd1ff;
   --accent-3: #ff7ac6;
@@ -15,30 +15,30 @@
   --danger: #ff6b8a;
   --success: #4ade9b;
   --ring: rgba(139, 108, 255, 0.45);
-  --shadow: 0 20px 60px rgba(4, 2, 18, 0.55);
-  --radius: 22px;
-  --radius-sm: 14px;
+  --shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+  --radius: 16px;
+  --radius-sm: 10px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --aurora-1: #6d4aff;
   --aurora-2: #00b3ff;
   --aurora-3: #ff4fa3;
   --aurora-opacity: 0.55;
-  --field: rgba(0, 0, 0, 0.16);
-  --field-focus: rgba(0, 0, 0, 0.08);
+  --field: #100f22;
+  --field-focus: #0c0b1a;
   color-scheme: dark;
 }
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) {
-    --bg: #f5f3ff;
+    --bg: #eff0f6;
     --bg-2: #ffffff;
-    --surface: rgba(255, 255, 255, 0.7);
-    --surface-strong: rgba(255, 255, 255, 0.9);
-    --border: rgba(40, 20, 120, 0.1);
+    --surface: #ffffff;
+    --surface-strong: #e8e8f4;
+    --border: #cfd0e2;
     --text: #17132e;
     --muted: #5f5880;
     --accent: #6d4aff;
     --ring: rgba(109, 74, 255, 0.3);
-    --shadow: 0 20px 50px rgba(60, 40, 140, 0.15);
+    --shadow: 0 2px 0 rgba(40, 30, 120, 0.12);
     --aurora-opacity: 0.35;
     --danger: #d6264f;
     --field: rgba(255, 255, 255, 0.85);
@@ -47,9 +47,9 @@
   }
 }
 :root[data-theme="light"] {
-  --bg: #f5f3ff; --bg-2: #ffffff; --surface: rgba(255, 255, 255, 0.7); --surface-strong: rgba(255, 255, 255, 0.9);
-  --border: rgba(40, 20, 120, 0.1); --text: #17132e; --muted: #5f5880; --accent: #6d4aff; --ring: rgba(109, 74, 255, 0.3);
-  --shadow: 0 20px 50px rgba(60, 40, 140, 0.15); --aurora-opacity: 0.35; --danger: #d6264f; --field: rgba(255, 255, 255, 0.85); --field-focus: #ffffff; color-scheme: light;
+  --bg: #eff0f6; --bg-2: #ffffff; --surface: #ffffff; --surface-strong: #e8e8f4;
+  --border: #cfd0e2; --text: #17132e; --muted: #5f5880; --accent: #6d4aff; --ring: rgba(109, 74, 255, 0.3);
+  --shadow: 0 2px 0 rgba(40, 30, 120, 0.12); --aurora-opacity: 0.35; --danger: #d6264f; --field: rgba(255, 255, 255, 0.85); --field-focus: #ffffff; color-scheme: light;
 }
 
 * { box-sizing: border-box; }
@@ -96,7 +96,7 @@ body {
 }
 .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-size: 19px; font-weight: 600; letter-spacing: -0.01em; }
 .brand b { font-weight: 800; }
-.brand img { border-radius: 10px; box-shadow: 0 6px 20px rgba(109, 74, 255, 0.45); transition: transform 0.4s var(--ease); }
+.brand img { border-radius: 10px; transition: transform 0.4s var(--ease); }
 .brand:hover img { transform: rotate(-8deg) scale(1.06); }
 .top-user {
   font-size: 13px; color: var(--muted); padding: 7px 12px; border-radius: 999px;
@@ -406,3 +406,46 @@ dialog .actions { margin-top: 20px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
+
+/* ---------- the cabinet: solid surfaces, gem colour on hover ---------- */
+.aurora { display: none; }
+.glass, .app, .top-user { backdrop-filter: none; -webkit-backdrop-filter: none; }
+h1, h2, .brand { font-family: var(--suite-display, inherit); }
+.section { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; text-transform: none; color: var(--text); margin: 40px 0 12px; }
+.section-note { margin: -6px 0 14px; }
+
+.pitch h2 { font-size: clamp(40px, 6vw, 72px); line-height: 0.98; letter-spacing: -0.04em; max-width: 9em; }
+.pitch-apps .ic { border-radius: 14px; animation: none; }
+
+.hero { border-radius: var(--radius); padding: 28px; }
+.hero::before { display: none; }
+.hero-text h1 { font-size: clamp(30px, 5vw, 46px); }
+.avatar { border-radius: 18px; background: linear-gradient(135deg, #8b6cff, #4a2bd6); box-shadow: none; }
+
+.app-tile, .ic { border-radius: 14px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3); }
+.app { --g: var(--accent); padding: 14px 16px; border-radius: var(--radius); box-shadow: 0 2px 0 var(--border); animation: none; }
+.app:hover, .app:focus-visible {
+  transform: translate(-3px, -3px); border-color: var(--g); background: var(--surface);
+  box-shadow: 5px 5px 0 var(--g);
+}
+.app:focus-visible { outline: 2px solid var(--g); outline-offset: 3px; }
+.app:hover .app-tile { transform: none; }
+.app:hover .go { transform: none; color: var(--g); }
+.apps.exclusive .app, .apps.games .app, .apps.exclusive .app:hover, .apps.games .app:hover { border-color: var(--border); }
+.apps.exclusive .app:hover, .apps.games .app:hover { border-color: var(--g); }
+.app[data-app="drive"] { --g: #14b8a6; } .app[data-app="docs"] { --g: #6366f1; } .app[data-app="mail"] { --g: #e08a2e; }
+.app[data-app="meet"] { --g: #14b8a6; } .app[data-app="convert"] { --g: #3b82f6; } .app[data-app="translate"] { --g: #a855f7; }
+.app[data-app="transfer"] { --g: #f43f5e; } .app[data-app="max"] { --g: #2f5bea; } .app[data-app="youtube"] { --g: #e11d48; }
+.app[data-app="workspace"] { --g: #6366f1; } .app[data-app="messenger"] { --g: #ec4899; } .app[data-app="maps"] { --g: #f59e0b; }
+.app[data-app="rate"] { --g: #f97316; } .app[data-app="search"] { --g: #7c3aed; } .app[data-app="kickoff"] { --g: #2ee6c8; }
+.app[data-app="edit"] { --g: #d97706; } .app[data-app="advocate"] { --g: #24376a; }
+
+.btn { border-radius: var(--radius-sm); }
+.btn:hover { transform: none; }
+.btn.primary { background: var(--accent); box-shadow: 0 3px 0 #3a22b0; }
+.btn.primary:hover { background: var(--accent); filter: brightness(1.08); box-shadow: 0 3px 0 #3a22b0; }
+.btn.primary:active { transform: translateY(3px); box-shadow: none; }
+.seg, .seg button, .seg-thumb { border-radius: var(--radius-sm); }
+.connect-logos img { box-shadow: none; border-radius: 14px; }
+dialog { border-radius: var(--radius); }
+@media (prefers-reduced-motion: reduce) { .app:hover, .app:focus-visible { transform: none; } }

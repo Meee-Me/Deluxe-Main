@@ -346,7 +346,7 @@ function drawApps(apps, list) {
     if (app.url) link.href = app.url;
     link.target = '_blank';
     link.rel = 'noopener';
-    link.style.animationDelay = `${apps.children.length * 60}ms`;
+    link.dataset.app = app.id;
     const dot = tile(app.id, app.name);
     const text = document.createElement('div');
     const title = document.createElement('b');
