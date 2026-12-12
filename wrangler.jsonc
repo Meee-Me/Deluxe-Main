@@ -5,8 +5,6 @@
   "main": "worker/index.js",
   "compatibility_date": "2025-09-01",
 
-  // Needs deluxemain.com to be a zone on this Cloudflare account.
-  "routes": [{ "pattern": "deluxemain.com", "custom_domain": true }],
 
   "assets": {
     "directory": "./public",
