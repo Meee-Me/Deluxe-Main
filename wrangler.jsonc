@@ -7,6 +7,9 @@
   // Lets this Worker call Deluxe Drive's workers.dev address on the same account.
   "compatibility_flags": ["global_fetch_strictly_public"],
 
+  // Needs deluxemain.com to be a zone on this Cloudflare account.
+  "routes": [{ "pattern": "deluxemain.com", "custom_domain": true }],
+
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
@@ -23,7 +26,7 @@
     "DRIVE_URL": "https://deluxe-drive.deluxelordd.workers.dev",
     // Extra website addresses allowed to sign in, as JSON. Deluxe Mail's goes here:
     // {"mail": ["https://your-mail-site.netlify.app"]}
-    "APP_ORIGINS": "{}"
+    "APP_ORIGINS": "{\"drive\":[\"https://drive.deluxemain.com\"],\"docs\":[\"https://docs.deluxemain.com\"],\"mail\":[\"https://mail.deluxemain.com\"],\"meet\":[\"https://meet.deluxemain.com\"],\"workspace\":[\"https://workspace.deluxemain.com\"],\"search\":[\"https://search.deluxemain.com\"],\"convert\":[\"https://convert.deluxemain.com\"],\"transfer\":[\"https://transfer.deluxemain.com\"],\"edit\":[\"https://edit.deluxemain.com\"],\"translate\":[\"https://translate.deluxemain.com\"],\"youtube\":[\"https://youtube.deluxemain.com\"],\"max\":[\"https://max.deluxemain.com\"],\"kickoff\":[\"https://kickoff.deluxemain.com\"],\"advocate\":[\"https://advocate.deluxemain.com\"]}"
   }
 
   // Optional, once both Workers are deployed on the same Cloudflare account:
