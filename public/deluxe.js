@@ -43,7 +43,7 @@
     ['Fast Edit', 'https://edit.deluxemain.com', 'Photos and videos', 'edit', true],
     ['Deluxe Translate', 'https://translate.deluxemain.com', 'Text and photos', 'translate'],
     ['YouTube Guider AI', 'https://youtube.deluxemain.com', 'Channel stats', 'youtube'],
-    ['Max', 'https://max.deluxemain.com', 'An AI that thinks it through', 'max', true],
+    ['Max AI', 'https://max.deluxemain.com', 'An AI that thinks it through', 'max', true],
     ['Nitro Kickoff', 'https://kickoff.deluxemain.com', 'Rocket-car soccer', 'kickoff', 'games']
   ];
   var APP = (script && script.getAttribute('data-app')) || '';
