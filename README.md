@@ -16,7 +16,7 @@ address. If the Vercel address is not `deluxe-main.vercel.app`, change it in `pu
 
 - **Sign in / create account** happens only here. No other Deluxe website makes accounts.
 - **Every Deluxe website signs in with Deluxe Main**: Deluxe Drive, Deluxe Docs, Deluxe Mail, Deluxe
-  Meet, Deluxe Search, Deluxe Convert, Deluxe Translate, Deluxe Transfer, YouTube Guider AI, Max Tutor, Fast Edit and Nitro Kickoff. Tapping *Sign in with Deluxe Main* on any of them
+  Meet, Deluxe Search, Deluxe Convert, Deluxe Translate, Deluxe Transfer, YouTube Guider AI, Max, Fast Edit and Nitro Kickoff. Tapping *Sign in with Deluxe Main* on any of them
   comes here, then goes straight back signed in.
 - **All data is saved here**: settings, histories, Deluxe Drive's folder and file list, mail, the Gmail
   connection. The one exception is **file contents, which are kept in Deluxe Drive**.
@@ -25,7 +25,7 @@ address. If the Vercel address is not `deluxe-main.vercel.app`, change it in `pu
 
 ## Deluxe Exclusive Websites
 
-Websites made only for Deluxe, **Fast Edit** and **Max Tutor**, have their own place: a separate
+Websites made only for Deluxe, **Fast Edit** and **Max**, have their own place: a separate
 "Deluxe Exclusive Websites" section on the home page and in the websites menu that every Deluxe
 website shows. To add one, list it in `worker/apps.js` as usual and add its id to `EXCLUSIVE` in
 `public/app.js` and a `true` flag in `SITES` in `public/deluxe.js`.

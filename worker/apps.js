@@ -89,8 +89,8 @@ export const APPS = {
     reads: [],
   },
   max: {
-    name: 'Max Tutor',
-    about: 'Your AI tutor',
+    name: 'Max',
+    about: 'An AI that thinks it through',
     url: 'https://max.deluxemain.com',
     origins: ['https://max.deluxemain.com', 'https://learning-ai-lilac.vercel.app'],
     // Max keeps the code projects he writes in Deluxe Drive: he can open files from the drive and

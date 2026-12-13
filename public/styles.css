@@ -60,7 +60,7 @@ body {
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  /* Max Tutor's backdrop: the same three soft glows, still, fixed to the screen. */
+  /* Max's backdrop: the same three soft glows, still, fixed to the screen. */
   background: radial-gradient(60vmax 45vmax at 8% -10%, rgb(109 74 255 / calc(var(--aurora-opacity) * .55)), transparent 70%), radial-gradient(55vmax 40vmax at 105% 10%, rgb(0 179 255 / calc(var(--aurora-opacity) * .4)), transparent 70%), radial-gradient(50vmax 40vmax at 60% 115%, rgb(255 79 163 / calc(var(--aurora-opacity) * .3)), transparent 70%), var(--bg);
   background-attachment: fixed;
   color: var(--text);
