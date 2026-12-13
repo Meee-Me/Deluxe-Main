@@ -1,11 +1,11 @@
 /* Deluxe Main — a cabinet of gems: solid surfaces, each app's gem colour does the talking. */
 
 :root {
-  --bg: #14122a;
-  --bg-2: #1c1a38;
-  --surface: #1c1a38;
-  --surface-strong: #27244a;
-  --border: #37336a;
+  --bg: #0d0b1a;
+  --bg-2: #1b1733;
+  --surface: #1b1733;
+  --surface-strong: #241f45;
+  --border: rgba(255, 255, 255, 0.12);
   --text: #f3f1ff;
   --muted: #aaa6cf;
   --accent: #8b6cff;
@@ -23,17 +23,17 @@
   --aurora-2: #00b3ff;
   --aurora-3: #ff4fa3;
   --aurora-opacity: 0.55;
-  --field: #100f22;
+  --field: rgba(0, 0, 0, 0.25);
   --field-focus: #0c0b1a;
   color-scheme: dark;
 }
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) {
-    --bg: #eff0f6;
+    --bg: #f5f3ff;
     --bg-2: #ffffff;
     --surface: #ffffff;
-    --surface-strong: #e8e8f4;
-    --border: #cfd0e2;
+    --surface-strong: #e9e6ff;
+    --border: rgba(40, 20, 120, 0.12);
     --text: #17132e;
     --muted: #5f5880;
     --accent: #6d4aff;
@@ -47,8 +47,8 @@
   }
 }
 :root[data-theme="light"] {
-  --bg: #eff0f6; --bg-2: #ffffff; --surface: #ffffff; --surface-strong: #e8e8f4;
-  --border: #cfd0e2; --text: #17132e; --muted: #5f5880; --accent: #6d4aff; --ring: rgba(109, 74, 255, 0.3);
+  --bg: #f5f3ff; --bg-2: #ffffff; --surface: #ffffff; --surface-strong: #e9e6ff;
+  --border: rgba(40, 20, 120, 0.12); --text: #17132e; --muted: #5f5880; --accent: #6d4aff; --ring: rgba(109, 74, 255, 0.3);
   --shadow: 0 2px 0 rgba(40, 30, 120, 0.12); --aurora-opacity: 0.35; --danger: #d6264f; --field: rgba(255, 255, 255, 0.85); --field-focus: #ffffff; color-scheme: light;
 }
 
@@ -60,7 +60,9 @@ body {
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  background: var(--bg);
+  /* Max Tutor's backdrop: the same three soft glows, still, fixed to the screen. */
+  background: radial-gradient(60vmax 45vmax at 8% -10%, rgb(109 74 255 / calc(var(--aurora-opacity) * .55)), transparent 70%), radial-gradient(55vmax 40vmax at 105% 10%, rgb(0 179 255 / calc(var(--aurora-opacity) * .4)), transparent 70%), radial-gradient(50vmax 40vmax at 60% 115%, rgb(255 79 163 / calc(var(--aurora-opacity) * .3)), transparent 70%), var(--bg);
+  background-attachment: fixed;
   color: var(--text);
   font: 16px/1.55 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -408,7 +410,7 @@ dialog .actions { margin-top: 20px; }
 }
 
 /* ---------- the cabinet: solid surfaces, gem colour on hover ---------- */
-.aurora { display: none; }
+.aurora { display: none; } /* the glows now live on body */
 .glass, .app, .top-user { backdrop-filter: none; -webkit-backdrop-filter: none; }
 h1, h2, .brand { font-family: var(--suite-display, inherit); }
 .section { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; text-transform: none; color: var(--text); margin: 40px 0 12px; }
