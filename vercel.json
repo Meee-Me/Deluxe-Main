@@ -3,11 +3,38 @@
   "buildCommand": "",
   "outputDirectory": "public",
   "rewrites": [
-    { "source": "/api/:path*", "destination": "https://drive.deluxemain.com/main/api/:path*" },
-    { "source": "/connect", "destination": "/index.html" }
+    {
+      "source": "/api/:path*",
+      "destination": "/api/s?__path=/main/api/:path*"
+    },
+    {
+      "source": "/connect",
+      "destination": "/index.html"
+    }
   ],
   "headers": [
-    { "source": "/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }] },
-    { "source": "/deluxe.js", "headers": [{ "key": "Access-Control-Allow-Origin", "value": "*" }] }
-  ]
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/deluxe.js",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
+    }
+  ],
+  "functions": {
+    "api/s.js": {
+      "maxDuration": 30
+    }
+  }
 }

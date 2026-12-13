@@ -6,5 +6,9 @@
     "test": "node tests/main.test.mjs",
     "dev": "node tests/dev-server.mjs",
     "deploy": "npx wrangler deploy"
+  },
+  "dependencies": {
+    "@vercel/blob": "^2.9.0",
+    "pg": "^8.13.0"
   }
 }
